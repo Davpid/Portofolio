@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>To-Do List App</title>
+  <style>
+    body {
+        margin: 0;
+        font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        background: #041a40;
+        text-align: center;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+        background-color: #041a53;
+        height: 30px; 
+        margin: 0;
+        padding : 20px;
+        color : #FFF9F0;
+    }
+
+    img {
+            height: 50px;
+
+        }
+
+    .todo-container {
+      box-shadow: 0 2px 10px rgba(0,0,2,0.5);
+        margin: 20px auto;
+        width: 300px;
+        background: #041a53;
+        padding: 20px;
+        border-radius: 8px;
+    }
+
+    #todo-input {
+        background-color: #FFF9F0;
+        width: 70%;
+        padding: 8px;
+        margin-bottom: 20px;
+        border: none;
+    } 
+
+    #add-btn {
+        padding: 8px 12px;
+        margin-left: 5px;
+        cursor: pointer;
+        background-color: darkorange;
+        color :#FFF9F0;
+        border-radius: 20px;
+        border : none;
+    }
+
+    li {
+        list-style: none;
+        margin: 8px 0;
+        padding: 8px;
+        background: #FFF9F0;
+        border-radius: 5px;
+        display: flex;
+        justify-content: space-between;
+    }
+
+    li.completed {
+        text-decoration: line-through;
+        background: red;
+    }
+  </style>
+</head>
+<body>
+  <section class="navbar">
+    <h1>My To-Do List</h1>
+    <a href="index.html"><img src="home.png" alt="home"></a>
+
+  </section>
+
+  <section class="todo-container">
+    <input type="text" id="todo-input" placeholder="Tambah tugas...">
+    <button id="add-btn">Tambah</button>
+    <ul id="todo-list"></ul>
+  </div>
+  <script>
+    const input = document.getElementById("todo-input");
+    const addBtn = document.getElementById("add-btn");
+    const todoList = document.getElementById("todo-list");
+
+    // Muat data dari localStorage saat halaman dibuka
+    window.onload = loadTasks;
+
+    function addTask() {
+      const task = input.value.trim();
+      if (task !== "") {
+        const li = document.createElement("li");
+        li.textContent = task;
+
+        // tombol hapus
+        const deleteBtn = document.createElement("button");
+        deleteBtn.textContent = "x";
+        deleteBtn.onclick = () => {
+          li.remove();
+          saveTasks(); // update storage setelah hapus
+        };
+
+        // toggle selesai
+        li.onclick = () => {
+          li.classList.toggle("completed");
+          saveTasks(); // update storage setelah toggle
+        };
+
+        li.appendChild(deleteBtn);
+        todoList.appendChild(li);
+        input.value = "";
+
+        saveTasks(); // simpan setiap kali tambah
+      }
+    }
+
+    // klik tombol tambah
+    addBtn.addEventListener("click", addTask);
+
+    // tekan Enter di input
+    input.addEventListener("keypress", (event) => {
+      if (event.key === "Enter") {
+        addTask();
+      }
+    });
+
+    // Simpan semua tugas ke localStorage
+    function saveTasks() {
+      const tasks = [];
+      todoList.querySelectorAll("li").forEach(li => {
+        tasks.push({
+          text: li.firstChild.textContent, // ambil teks tugas
+          completed: li.classList.contains("completed")
+        });
+      });
+      localStorage.setItem("tasks", JSON.stringify(tasks));
+    }
+
+    // Muat tugas dari localStorage
+    function loadTasks() {
+      const tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+      tasks.forEach(task => {
+        const li = document.createElement("li");
+        li.textContent = task.text;
+
+        const deleteBtn = document.createElement("button");
+        deleteBtn.textContent = "x";
+        deleteBtn.onclick = () => {
+          li.remove();
+          saveTasks();
+        };
+
+        li.onclick = () => {
+          li.classList.toggle("completed");
+          saveTasks();
+        };
+
+        if (task.completed) {
+          li.classList.add("completed");
+        }
+
+        li.appendChild(deleteBtn);
+        todoList.appendChild(li);
+      });
+    }
+  </script>
+</body>
+</html>

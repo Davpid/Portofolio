@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Porto saya</title>
+    <style>
+        * {
+    margin: 0;
+
+    
+}
+
+body {
+    background-color: #041a40;
+    margin: 0;
+    min-width: 800px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+.navbar {
+    margin: auto;
+    padding: 10px;
+    align-items: center;
+    justify-content: space-between;
+    display: flex;
+    background-color: #041a53;
+    color: white;
+    margin-bottom: 10px;
+    height: 50px;
+    gap: 20px;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: white;
+}
+
+.navbar a:hover {
+    color : #395886; 
+}
+
+
+
+ul li {
+    display: inline;
+    margin-left : 5px;
+    text-decoration: none;
+    list-style-type: none;
+}
+
+.tentang-saya {
+    color: #FFFFFF;
+    box-shadow: 0 2px 10px rgba(0,0,2,0.5);
+    margin: auto;
+    background-color: #041a53;
+    width : 800px;
+    padding: 10px;
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    text-align: left;
+    flex-direction: column;
+    align-items: center;
+    height: 400px;
+}
+
+.tentang-saya p {
+  margin-bottom: 15px;
+  line-height: 1.6;
+}
+
+.proyek {
+    color:white ;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    flex-direction: column;
+    text-align: center;
+    height: 400px;
+    
+}
+
+.card {
+  display: flex;   
+  height: 200px;           /* aktifkan flexbox */
+  justify-content: center;    /* posisikan di tengah */
+  gap: 20px;                  /* jarak antar card */
+  padding: 20px;
+  align-items: center;
+}
+
+
+
+
+.card > a {  
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,2,0.5);
+  width: 200px;               
+  height: 150px;              /* tambahkan tinggi card */
+  display: flex;              /* aktifkan flexbox */
+  justify-content: center;    /* rata tengah horizontal */
+  align-items: center;        /* rata tengah vertikal */
+  color:  white;
+  background-color: #041a53;
+  text-decoration: none;
+}
+
+.card a:hover {
+    background-color: #395886;;
+    color: white;
+    transition: 0.3s;
+}
+
+.kontak {
+    height: 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    align-items: center;
+}
+img {
+    width: 35px;
+    height: 35px;
+}
+
+/* Responsive untuk layar kecil */
+@media (max-width: 768px) {
+    body {
+        min-width: auto; /* hilangkan batas minimum agar fleksibel */
+    }
+
+    .navbar {
+        flex-direction: column;   /* navbar jadi vertikal */
+        align-items: flex-start;  /* menu rata kiri */
+        height: auto;
+        gap: 10px;
+    }
+
+    .navbar .menu {
+        flex-direction: column;   /* link ditumpuk */
+        gap: 10px;
+    }
+
+    .tentang-saya {
+        width: 95%;       /* biar muat di layar kecil */
+        height: auto;     /* biar fleksibel */
+        padding: 20px;
+    }
+
+    .proyek {
+        height: auto;
+        padding: 20px;
+    }
+
+    .card {
+        flex-direction: column;   /* card ditumpuk */
+        height: auto;
+    }
+
+    .card > a {
+        width: 90%;       /* card lebih kecil */
+        height: 120px;
+    }
+
+    .kontak {
+        font-size: 14px;  /* teks lebih kecil */
+        padding: 10px;
+    }
+}
+    </style>
+</head>
+<body>
+    <section class="navbar">
+        <h1>Selamat Datang di blog Portofolio saya</h1>
+        <ul>
+            <li><a href="#tentang" >tentang</a></li>
+            <li><a href="#proyek" >proyek</a></li>
+            <li><a href="#kontak" >kontak</a></li>
+        </ul>
+    </section>
+    <div class="kotak">
+        <section id="tentang" class="tentang-saya">
+            <p> Halo, perkenalkan nama Saya David Paskah, seorang mahasiswa aktif di Program Studi Teknik Informatika Universitas Pamulang (UNPAM) dengan NIM 241011402855 dan saat ini berada di kelas 04 TPLM 001.</p>
+            <p>Sebagai mahasiswa informatika, saya memiliki ketertarikan besar pada dunia teknologi, khususnya dalam pengembangan perangkat lunak dan pemecahan masalah melalui pemrograman. Saya senang mengeksplorasi konsep-konsep baru, menghubungkan teori dengan praktik, serta membangun proyek kecil yang dapat memperkaya portofolio saya.</p>
+            <p>Melalui perjalanan akademik ini, saya berusaha untuk terus mengasah keterampilan coding, memahami dasar-dasar sistem komputer, serta mengembangkan kreativitas dalam merancang solusi digital. Harapan saya, setiap langkah yang saya ambil di dunia informatika dapat menjadi bekal untuk berkontribusi dalam perkembangan teknologi di masa depan.
+
+
+</p>
+            
+        </section>
+        <section id="proyek" class="proyek">
+            <h3>Proyek Saya</h3>
+            <div class="card">
+                <a href="kalkulator.html">
+                    <span class="Kalkulator">
+                        <h4>Kalkulator</h4>
+                    </span>
+                </a>
+                <a href="to_do_list.html">
+                    <span class="todo-list">
+                        <h4>To Do List</h4>
+                    </span>
+                </a>
+
+            </div>
+        </section>
+        <section id="kontak" class="kontak">
+    
+            <div class="icon">
+                <a href="mailto:davidpaskah64@gmail.com"><img src="mail.png" alt="mail"></a>
+                <a href="https://github.com/Davpid"><img src="github.png" alt="github"></a>
+            </div>
+        </section>
+    </div>
+<script>
+    
+    // Smooth scroll untuk link navbar
+    document.querySelectorAll('.navbar a').forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href').substring(1);
+            const targetSection = document.getElementById(targetId);
+            targetSection.scrollIntoView({ behavior: 'smooth' });
+        });
+    });
+
+    // Alert ketika proyek diklik
+    document.querySelectorAll('.card a').forEach(card => {
+        card.addEventListener('click', function() {
+            alert("Membuka proyek: " + this.innerText.trim());
+        });
+    });
+
+    // Efek hover untuk ikon kontak (log di console)
+    document.querySelectorAll('.kontak .icon a').forEach(icon => {
+        icon.addEventListener('mouseenter', function() {
+            console.log("Hover pada ikon: " + this.href);
+        });
+    });
+
+</script>
+
+</body>
+</html>
